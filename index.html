@@ -1,0 +1,1772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NorthSouth Coffee — Loyalty Programme 2.0</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --brown: #2C1810;
+      --brown-mid: #4A2C1A;
+      --brown-light: #7A4A2E;
+      --cream: #FAF7F2;
+      --cream-dark: #F0EAE0;
+      --cream-darker: #E4D9CC;
+      --accent: #C8502A;
+      --accent-light: #E8724E;
+      --accent-dark: #A03F20;
+      --text-main: #1A1008;
+      --text-muted: #6B5244;
+      --text-light: #9A7A6A;
+      --white: #FFFFFF;
+      --border: #D4C4B4;
+      --shadow: rgba(44, 24, 16, 0.12);
+      --shadow-strong: rgba(44, 24, 16, 0.22);
+      --nav-height: 60px;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--cream);
+      color: var(--text-main);
+      line-height: 1.6;
+      font-size: 16px;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--brown);
+      height: var(--nav-height);
+      display: flex;
+      align-items: center;
+      padding: 0 24px;
+      gap: 0;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.3);
+    }
+
+    .nav-logo {
+      color: var(--cream);
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+      margin-right: 32px;
+      flex-shrink: 0;
+    }
+
+    .nav-logo span {
+      color: var(--accent-light);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 4px;
+      list-style: none;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      flex: 1;
+    }
+
+    .nav-links::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-links a {
+      color: rgba(250,247,242,0.72);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 6px;
+      transition: color 0.15s, background 0.15s;
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover {
+      color: var(--cream);
+      background: rgba(255,255,255,0.1);
+    }
+
+    /* ── HERO HEADER ── */
+    .hero {
+      background: var(--brown);
+      color: var(--cream);
+      padding: 72px 24px 64px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 60% 40%, rgba(200, 80, 42, 0.18) 0%, transparent 65%),
+                  radial-gradient(ellipse at 20% 80%, rgba(200, 80, 42, 0.10) 0%, transparent 55%);
+    }
+
+    .hero-inner {
+      position: relative;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: rgba(200,80,42,0.25);
+      border: 1px solid rgba(200,80,42,0.45);
+      color: var(--accent-light);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 100px;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font-size: clamp(28px, 5vw, 52px);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 span {
+      color: var(--accent-light);
+    }
+
+    .hero-sub {
+      font-size: clamp(15px, 2.2vw, 18px);
+      color: rgba(250,247,242,0.70);
+      font-weight: 400;
+      max-width: 540px;
+      margin: 0 auto 36px;
+    }
+
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .hero-stat {
+      text-align: center;
+    }
+
+    .hero-stat-num {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--accent-light);
+      line-height: 1;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-stat-label {
+      font-size: 12px;
+      color: rgba(250,247,242,0.55);
+      font-weight: 500;
+      margin-top: 4px;
+      letter-spacing: 0.04em;
+    }
+
+    /* ── LAYOUT ── */
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    section {
+      padding: 80px 0;
+    }
+
+    section:nth-child(even) {
+      background: var(--cream);
+    }
+
+    section:nth-child(odd) {
+      background: var(--cream-dark);
+    }
+
+    /* ── SECTION HEADER ── */
+    .section-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      margin-bottom: 48px;
+    }
+
+    .role-badge {
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .role-badge-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      line-height: 1;
+    }
+
+    .role-badge-name {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .badge-manager .role-badge-icon  { background: #2C1810; color: #FAF7F2; }
+    .badge-researcher .role-badge-icon { background: #1A3A4A; color: #B8E0F0; }
+    .badge-designer .role-badge-icon  { background: #2A1A4A; color: #C8B8F0; }
+    .badge-maker .role-badge-icon     { background: #1A3A1A; color: #A8D8A8; }
+    .badge-marketer .role-badge-icon  { background: #4A1A2A; color: #F0B8C8; }
+
+    .section-header-text h2 {
+      font-size: clamp(22px, 3.5vw, 32px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--brown);
+      margin-bottom: 6px;
+    }
+
+    .section-header-text p {
+      font-size: 15px;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    .section-header-text .agent-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.02em;
+    }
+
+    /* ── DIVIDER ── */
+    .divider {
+      width: 40px;
+      height: 3px;
+      background: var(--accent);
+      border-radius: 2px;
+      margin: 16px 0 28px;
+    }
+
+    /* ── CARD ── */
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 32px;
+      box-shadow: 0 2px 16px var(--shadow);
+    }
+
+    .card + .card {
+      margin-top: 20px;
+    }
+
+    /* ── MANAGER SECTION ── */
+    .problem-box {
+      background: var(--brown);
+      color: var(--cream);
+      border-radius: 16px;
+      padding: 32px;
+      margin-bottom: 24px;
+    }
+
+    .problem-box h3 {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent-light);
+      margin-bottom: 12px;
+    }
+
+    .problem-box p {
+      font-size: 16px;
+      line-height: 1.65;
+      color: rgba(250,247,242,0.88);
+    }
+
+    .problem-box p strong {
+      color: var(--cream);
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .summary-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px 20px;
+      text-align: center;
+    }
+
+    .summary-card-num {
+      font-size: 36px;
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: -0.03em;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .summary-card-label {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 500;
+      line-height: 1.4;
+    }
+
+    .verdict-box {
+      background: linear-gradient(135deg, #C8502A 0%, #A03F20 100%);
+      color: var(--white);
+      border-radius: 16px;
+      padding: 28px 32px;
+      margin-top: 24px;
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .verdict-icon {
+      font-size: 28px;
+      line-height: 1;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .verdict-box h3 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .verdict-box p {
+      font-size: 14px;
+      line-height: 1.6;
+      color: rgba(255,255,255,0.88);
+    }
+
+    /* ── RESEARCHER SECTION ── */
+    .causes-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .cause-item {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .cause-num {
+      width: 28px;
+      height: 28px;
+      background: var(--accent);
+      color: var(--white);
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .cause-content h4 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--brown);
+      margin-bottom: 4px;
+    }
+
+    .cause-content p {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    .mechanisms-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .mechanism-pill {
+      background: var(--cream-darker);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--brown-mid);
+    }
+
+    .mechanism-pill span {
+      display: block;
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--text-light);
+      margin-top: 3px;
+    }
+
+    /* ── DESIGNER SECTION ── */
+    .ladder-wrap {
+      margin: 0 0 40px;
+    }
+
+    .ladder-title {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .ladder {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      position: relative;
+    }
+
+    .ladder::before {
+      content: '';
+      position: absolute;
+      left: 32px;
+      top: 24px;
+      bottom: 24px;
+      width: 2px;
+      background: linear-gradient(to bottom, #E4D9CC 0%, var(--accent) 100%);
+    }
+
+    .ladder-rung {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 14px 0;
+      position: relative;
+    }
+
+    .ladder-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 3px solid var(--cream-dark);
+      background: var(--cream-dark);
+      flex-shrink: 0;
+      margin-left: 24px;
+      position: relative;
+      z-index: 1;
+      transition: transform 0.15s;
+    }
+
+    .ladder-rung:hover .ladder-dot {
+      transform: scale(1.2);
+    }
+
+    .ladder-rung.tier-1 .ladder-dot { background: #C4A882; border-color: #C4A882; }
+    .ladder-rung.tier-2 .ladder-dot { background: #A07844; border-color: #A07844; }
+    .ladder-rung.tier-3 .ladder-dot { background: #7A5230; border-color: #7A5230; }
+    .ladder-rung.tier-4 .ladder-dot { background: #4A2C1A; border-color: #4A2C1A; }
+    .ladder-rung.tier-5 .ladder-dot { background: var(--accent); border-color: var(--accent); }
+
+    .ladder-card {
+      flex: 1;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      transition: box-shadow 0.15s, border-color 0.15s;
+    }
+
+    .ladder-rung:hover .ladder-card {
+      box-shadow: 0 4px 20px var(--shadow);
+      border-color: var(--accent);
+    }
+
+    .ladder-rung.tier-5 .ladder-card {
+      background: linear-gradient(135deg, #2C1810 0%, #4A2C1A 100%);
+      border-color: var(--accent);
+    }
+
+    .ladder-left {}
+
+    .ladder-tier-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--brown);
+      margin-bottom: 2px;
+    }
+
+    .ladder-rung.tier-5 .ladder-tier-name {
+      color: var(--cream);
+    }
+
+    .ladder-reward {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .ladder-rung.tier-5 .ladder-reward {
+      color: rgba(250,247,242,0.70);
+    }
+
+    .ladder-pts {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .ladder-pts-num {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: -0.02em;
+    }
+
+    .ladder-rung.tier-5 .ladder-pts-num {
+      color: var(--accent-light);
+    }
+
+    .ladder-pts-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-light);
+    }
+
+    .ladder-rung.tier-5 .ladder-pts-label {
+      color: rgba(250,247,242,0.50);
+    }
+
+    .mechanics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .mechanic-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .mechanic-card-icon {
+      font-size: 24px;
+      margin-bottom: 10px;
+    }
+
+    .mechanic-card h4 {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--brown);
+      margin-bottom: 6px;
+    }
+
+    .mechanic-card p {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    .bonus-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 28px;
+    }
+
+    .bonus-table th {
+      text-align: left;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      padding: 10px 14px;
+      background: var(--cream-darker);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .bonus-table th:last-child {
+      text-align: right;
+    }
+
+    .bonus-table td {
+      padding: 12px 14px;
+      font-size: 14px;
+      border-bottom: 1px solid var(--cream-darker);
+      vertical-align: middle;
+    }
+
+    .bonus-table td:last-child {
+      text-align: right;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .bonus-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .bonus-table tr:hover td {
+      background: var(--cream);
+    }
+
+    /* ── MAKER SECTION ── */
+    .specs-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .spec-item {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 12px 12px 0;
+      padding: 16px 20px;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .spec-id {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      font-family: 'Courier New', Courier, monospace;
+      color: var(--accent);
+      background: rgba(200,80,42,0.08);
+      border: 1px solid rgba(200,80,42,0.2);
+      border-radius: 5px;
+      padding: 3px 7px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .spec-content h4 {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--brown);
+      margin-bottom: 4px;
+    }
+
+    .spec-content p {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    .spec-content code {
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 12px;
+      background: var(--cream-darker);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1px 5px;
+      color: var(--brown-mid);
+    }
+
+    .mats-note {
+      background: #1A3A1A;
+      color: #C8E8C8;
+      border-radius: 16px;
+      padding: 28px 32px;
+      margin-top: 28px;
+    }
+
+    .mats-note h3 {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #A8D8A8;
+      margin-bottom: 12px;
+    }
+
+    .mats-note p {
+      font-size: 14px;
+      line-height: 1.65;
+      color: rgba(200,232,200,0.85);
+    }
+
+    .mats-note code {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 4px;
+      padding: 1px 5px;
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 12px;
+      color: #C8E8C8;
+    }
+
+    /* ── MARKETER SECTION ── */
+    .email-mock {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 4px 24px var(--shadow);
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    .email-mock-header {
+      background: var(--cream-dark);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px;
+    }
+
+    .email-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .email-meta-row {
+      display: flex;
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    .email-meta-label {
+      font-weight: 700;
+      color: var(--text-muted);
+      min-width: 52px;
+    }
+
+    .email-meta-value {
+      color: var(--text-main);
+    }
+
+    .email-seq-badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: var(--accent);
+      color: var(--white);
+      border-radius: 100px;
+      padding: 2px 9px;
+      margin-bottom: 10px;
+    }
+
+    .email-mock-body {
+      padding: 28px 32px;
+    }
+
+    .email-mock-body p {
+      font-size: 15px;
+      line-height: 1.7;
+      color: var(--text-main);
+      margin-bottom: 14px;
+    }
+
+    .email-mock-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .email-mock-body strong {
+      color: var(--accent-dark);
+    }
+
+    .email-cta {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--white);
+      font-size: 14px;
+      font-weight: 700;
+      padding: 12px 28px;
+      border-radius: 8px;
+      margin-top: 20px;
+      letter-spacing: 0.01em;
+    }
+
+    .push-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 32px;
+    }
+
+    .push-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      box-shadow: 0 2px 10px var(--shadow);
+    }
+
+    .push-app-icon {
+      width: 40px;
+      height: 40px;
+      background: var(--brown);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .push-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .push-app-name {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 3px;
+    }
+
+    .push-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.3;
+      margin-bottom: 3px;
+    }
+
+    .push-body {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .push-time {
+      font-size: 11px;
+      color: var(--text-light);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .inapp-section {
+      margin-top: 36px;
+    }
+
+    .inapp-label {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .inapp-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .inapp-card {
+      background: var(--cream-dark);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+
+    .inapp-card-tag {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .inapp-card-headline {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--brown);
+      line-height: 1.3;
+      margin-bottom: 4px;
+    }
+
+    .inapp-card-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-top: 36px;
+    }
+
+    .metric-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px 20px;
+    }
+
+    .metric-num {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: -0.02em;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .metric-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--brown);
+      margin-bottom: 4px;
+    }
+
+    .metric-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--brown);
+      color: rgba(250,247,242,0.55);
+      text-align: center;
+      padding: 36px 24px;
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: 0.02em;
+    }
+
+    footer strong {
+      color: rgba(250,247,242,0.82);
+      font-weight: 600;
+    }
+
+    /* ── UTILITIES ── */
+    .mt-sm { margin-top: 16px; }
+    .mt-md { margin-top: 24px; }
+    .mt-lg { margin-top: 36px; }
+
+    .text-accent { color: var(--accent); }
+    .text-muted  { color: var(--text-muted); }
+
+    .section-lead {
+      font-size: 16px;
+      line-height: 1.7;
+      color: var(--text-muted);
+      max-width: 680px;
+      margin-bottom: 36px;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 600px) {
+      nav {
+        padding: 0 16px;
+      }
+
+      .nav-logo {
+        font-size: 12px;
+        margin-right: 16px;
+      }
+
+      .nav-links a {
+        font-size: 12px;
+        padding: 5px 9px;
+      }
+
+      section {
+        padding: 56px 0;
+      }
+
+      .container {
+        padding: 0 16px;
+      }
+
+      .section-header {
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .role-badge {
+        flex-direction: row;
+        align-items: center;
+      }
+
+      .summary-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .summary-grid .summary-card:last-child {
+        grid-column: 1 / -1;
+      }
+
+      .mechanisms-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .mechanics-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .metrics-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .inapp-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .email-mock-body {
+        padding: 20px 20px;
+      }
+
+      .problem-box {
+        padding: 22px 20px;
+      }
+
+      .verdict-box {
+        padding: 22px 20px;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .card {
+        padding: 20px;
+      }
+
+      .ladder::before {
+        left: 28px;
+      }
+
+      .ladder-dot {
+        margin-left: 20px;
+      }
+
+      .ladder-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+
+      .ladder-pts {
+        text-align: left;
+      }
+
+      .hero-stats {
+        gap: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">NorthSouth Coffee <span>2.0</span></div>
+    <ul class="nav-links">
+      <li><a href="#summary">Summary</a></li>
+      <li><a href="#diagnosis">Diagnosis</a></li>
+      <li><a href="#solution">Solution</a></li>
+      <li><a href="#engineering">Engineering</a></li>
+      <li><a href="#campaign">Campaign</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-tag">Loyalty Programme Deliverable</div>
+      <h1>NorthSouth Coffee<br><span>Loyalty Programme 2.0</span></h1>
+      <p class="hero-sub">A full redesign of the reward architecture, trigger infrastructure, and campaign layer. Five specialists. One working brief.</p>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="hero-stat-num">120</div>
+          <div class="hero-stat-label">Locations</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">−40%</div>
+          <div class="hero-stat-label">Engagement drop</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">7</div>
+          <div class="hero-stat-label">Root causes</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">5</div>
+          <div class="hero-stat-label">Reward tiers</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- SECTION 1: MANAGER SUMMARY -->
+  <section id="summary">
+    <div class="container">
+      <div class="section-header">
+        <div class="role-badge badge-manager">
+          <div class="role-badge-icon">&#9749;</div>
+          <div class="role-badge-name">Manager</div>
+        </div>
+        <div class="section-header-text">
+          <div class="agent-name">Thomas Kuiper &mdash; Programme Manager</div>
+          <h2>Executive Summary</h2>
+          <p>The diagnosis, decision, and direction in one place.</p>
+        </div>
+      </div>
+
+      <div class="problem-box">
+        <h3>The Problem</h3>
+        <p>NorthSouth Coffee operates across <strong>120 locations</strong>. In the past six months, loyalty engagement has fallen by <strong>40%</strong>. The pattern is consistent: customers sign up, redeem a first free drink on the welcome offer, and do not return. The app sees no subsequent opens. The programme as built has a structural flaw, not a messaging flaw. Scaling current communications would accelerate churn, not reverse it.</p>
+      </div>
+
+      <div class="summary-grid">
+        <div class="summary-card">
+          <div class="summary-card-num">7</div>
+          <div class="summary-card-label">Identified root causes in the reward architecture</div>
+        </div>
+        <div class="summary-card">
+          <div class="summary-card-num">5</div>
+          <div class="summary-card-label">New reward tiers replacing the single-redemption structure</div>
+        </div>
+        <div class="summary-card">
+          <div class="summary-card-num">30</div>
+          <div class="summary-card-label">Welcome points pre-loaded at sign-up — no one starts at zero</div>
+        </div>
+      </div>
+
+      <div class="card mt-md">
+        <h3 style="font-size:15px; font-weight:700; color:var(--brown); margin-bottom:12px;">Diagnosis summary (Sofie)</h3>
+        <p style="font-size:14px; line-height:1.65; color:var(--text-muted);">The existing programme front-loads all value into a single free-drink redemption. After that event, the member has no visible progress, no status, no trigger tied to their daily routine, and no personalised reason to re-engage. The app is only useful when money changes hands. This is a peak-and-cliff structure — optimal for acquisition, catastrophic for retention.</p>
+      </div>
+
+      <div class="card mt-md">
+        <h3 style="font-size:15px; font-weight:700; color:var(--brown); margin-bottom:12px;">Design decision (Luca)</h3>
+        <p style="font-size:14px; line-height:1.65; color:var(--text-muted);">A five-tier reward ladder replaces the single reward. Points carry forward after every redemption — the balance never reads zero. A weekly visit streak mechanic with freeze-token protection creates a habit loop tied to the daily commute. Personalised challenges are generated from real order history. Scan-to-earn is reduced to one tap from the lock screen.</p>
+      </div>
+
+      <div class="card mt-md">
+        <h3 style="font-size:15px; font-weight:700; color:var(--brown); margin-bottom:12px;">Campaign direction (Zara)</h3>
+        <p style="font-size:14px; line-height:1.65; color:var(--text-muted);">A three-email reengagement sequence targets churned members. The positioning is direct: your points are still here. Five push notification templates cover the full journey from welcome through milestone. In-app copy acknowledges effort without padding. Success is measured against four specific targets with defined 60- and 90-day windows.</p>
+      </div>
+
+      <div class="verdict-box">
+        <div class="verdict-icon">&#9650;</div>
+        <div>
+          <h3>Programme verdict: PIVOT</h3>
+          <p>Do not scale the current structure. Do not shut the programme down. Restructure the reward architecture, build the trigger infrastructure, and rebuild the personalisation pipeline. The member base is recoverable. The existing mechanics are not.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: RESEARCHER DIAGNOSIS -->
+  <section id="diagnosis">
+    <div class="container">
+      <div class="section-header">
+        <div class="role-badge badge-researcher">
+          <div class="role-badge-icon">&#128270;</div>
+          <div class="role-badge-name">Researcher</div>
+        </div>
+        <div class="section-header-text">
+          <div class="agent-name">Sofie &mdash; Behavioural Researcher</div>
+          <h2>Root Cause Diagnosis</h2>
+          <p>Seven structural failures and the behavioural science behind each one.</p>
+        </div>
+      </div>
+
+      <p class="section-lead">The programme has seven identifiable structural failures. Each one suppresses a different retention mechanism. Together they eliminate the habit loop entirely.</p>
+
+      <div class="causes-list">
+        <div class="cause-item">
+          <div class="cause-num">1</div>
+          <div class="cause-content">
+            <h4>Peak-and-cliff reward structure</h4>
+            <p>The single large reward front-loads all programme value into the sign-up moment. After redemption, the member experiences an immediate value cliff. There is no second peak to aim at. Motivation collapses because the only salient goal has been completed.</p>
+          </div>
+        </div>
+        <div class="cause-item">
+          <div class="cause-num">2</div>
+          <div class="cause-content">
+            <h4>Goal distance too large post-redemption</h4>
+            <p>After the first redemption, the next reward requires a full point accumulation from zero. Goal gradient theory predicts that effort increases as a goal approaches. Resetting to zero destroys accumulated motivation and delays the next purchase cycle by weeks.</p>
+          </div>
+        </div>
+        <div class="cause-item">
+          <div class="cause-num">3</div>
+          <div class="cause-content">
+            <h4>No habit loop anchor</h4>
+            <p>There is no trigger tied to the daily coffee routine. The app has no contextual cue (time, location, commute pattern) that prompts it to surface at the moment a purchase decision is made. Habits require a cue&ndash;routine&ndash;reward loop. Currently only the reward step exists, and only once.</p>
+          </div>
+        </div>
+        <div class="cause-item">
+          <div class="cause-num">4</div>
+          <div class="cause-content">
+            <h4>No identity or status layer</h4>
+            <p>No tiers, no labels, no visible status. Members have no self-concept hook within the programme. Status mechanics drive retention because they make leaving costly beyond the monetary reward. Without a tier to maintain or achieve, membership has no social or identity weight.</p>
+          </div>
+        </div>
+        <div class="cause-item">
+          <div class="cause-num">5</div>
+          <div class="cause-content">
+            <h4>Counter friction at scan</h4>
+            <p>More than two taps to reach the scan screen causes abandonment at the point of sale. The counter moment is high-pressure and time-limited. If the scan action requires navigation, members skip it. Each missed scan breaks the accumulation loop and reduces perceived programme value.</p>
+          </div>
+        </div>
+        <div class="cause-item">
+          <div class="cause-num">6</div>
+          <div class="cause-content">
+            <h4>No personalisation post-onboarding</h4>
+            <p>All communications after sign-up are generic. Members receive the same message regardless of order history, visit frequency, or last-active date. Generic outreach signals that the brand has not been paying attention. It also misses the highest-leverage intervention window: the 7&ndash;14 days after first redemption.</p>
+          </div>
+        </div>
+        <div class="cause-item">
+          <div class="cause-num">7</div>
+          <div class="cause-content">
+            <h4>No non-transactional hooks</h4>
+            <p>The app is only useful when the member is spending money. There is no reason to open it between purchases. Apps that are opened only at point of sale are apps that get deleted. Non-transactional value (challenges, streaks, status progress) creates independent reasons to engage.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="mechanisms-grid">
+        <div class="mechanism-pill">
+          Fixed reward schedule
+          <span>Suppresses variable reinforcement; removes anticipation entirely</span>
+        </div>
+        <div class="mechanism-pill">
+          Zero-progress effect
+          <span>Post-redemption reset eliminates endowed progress advantage</span>
+        </div>
+        <div class="mechanism-pill">
+          No peak-end redesign
+          <span>Redemption is the only peak; no second memorable moment created</span>
+        </div>
+        <div class="mechanism-pill">
+          Loss aversion unused
+          <span>Streak expiry and point expiry are the strongest retention levers available — neither is deployed</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: DESIGNER SOLUTION -->
+  <section id="solution">
+    <div class="container">
+      <div class="section-header">
+        <div class="role-badge badge-designer">
+          <div class="role-badge-icon">&#9712;</div>
+          <div class="role-badge-name">Designer</div>
+        </div>
+        <div class="section-header-text">
+          <div class="agent-name">Luca &mdash; Programme Designer</div>
+          <h2>Solution Architecture</h2>
+          <p>Reward ladder, core mechanics, and bonus point structure.</p>
+        </div>
+      </div>
+
+      <p class="section-lead">The new programme addresses each of Sofie's seven root causes directly. Every mechanic maps to a specific behavioural failure in the original design.</p>
+
+      <div class="ladder-wrap">
+        <div class="ladder-title">Reward Ladder &mdash; Five Tiers</div>
+        <div class="ladder">
+
+          <div class="ladder-rung tier-1">
+            <div class="ladder-dot"></div>
+            <div class="ladder-card">
+              <div class="ladder-left">
+                <div class="ladder-tier-name">First Step</div>
+                <div class="ladder-reward">Free add-on &mdash; syrup, extra shot, or oat milk</div>
+              </div>
+              <div class="ladder-pts">
+                <div class="ladder-pts-num">100</div>
+                <div class="ladder-pts-label">points</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ladder-rung tier-2">
+            <div class="ladder-dot"></div>
+            <div class="ladder-card">
+              <div class="ladder-left">
+                <div class="ladder-tier-name">Short Black</div>
+                <div class="ladder-reward">Free filter coffee or tea</div>
+              </div>
+              <div class="ladder-pts">
+                <div class="ladder-pts-num">200</div>
+                <div class="ladder-pts-label">points</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ladder-rung tier-3">
+            <div class="ladder-dot"></div>
+            <div class="ladder-card">
+              <div class="ladder-left">
+                <div class="ladder-tier-name">Long Pull</div>
+                <div class="ladder-reward">Free standard espresso drink</div>
+              </div>
+              <div class="ladder-pts">
+                <div class="ladder-pts-num">400</div>
+                <div class="ladder-pts-label">points</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ladder-rung tier-4">
+            <div class="ladder-dot"></div>
+            <div class="ladder-card">
+              <div class="ladder-left">
+                <div class="ladder-tier-name">Full Blend</div>
+                <div class="ladder-reward">Free any drink on the menu</div>
+              </div>
+              <div class="ladder-pts">
+                <div class="ladder-pts-num">700</div>
+                <div class="ladder-pts-label">points</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ladder-rung tier-5">
+            <div class="ladder-dot"></div>
+            <div class="ladder-card">
+              <div class="ladder-left">
+                <div class="ladder-tier-name">Reserve</div>
+                <div class="ladder-reward">Free drink + food + priority order slot</div>
+              </div>
+              <div class="ladder-pts">
+                <div class="ladder-pts-num">1200</div>
+                <div class="ladder-pts-label">points</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="mechanics-grid">
+        <div class="mechanic-card">
+          <div class="mechanic-card-icon">&#127381;</div>
+          <h4>Endowed progress &mdash; 30 welcome points</h4>
+          <p>Every new member starts with 30 points pre-loaded. No one sees a zero balance. The first goal (100 pts) is 70% of the way there on day one. Endowed progress is one of the strongest documented drivers of goal completion.</p>
+        </div>
+        <div class="mechanic-card">
+          <div class="mechanic-card-icon">&#128260;</div>
+          <h4>Post-redemption carry-forward</h4>
+          <p>After every redemption, earned points above the threshold carry forward. The balance is never reset to zero. The next goal is shown immediately. Progress is preserved and the next climb starts from a non-zero position.</p>
+        </div>
+        <div class="mechanic-card">
+          <div class="mechanic-card-icon">&#128293;</div>
+          <h4>Weekly visit streak</h4>
+          <p>A streak increments every Monday at 00:01 UTC if a qualifying purchase occurred in the prior 7 days. Members with a 6+ week streak receive a freeze token that absorbs one missed week before the streak resets. A Wednesday notification fires if no qualifying purchase has been made.</p>
+        </div>
+        <div class="mechanic-card">
+          <div class="mechanic-card-icon">&#128247;</div>
+          <h4>1-tap scan from lock screen</h4>
+          <p>A lock screen widget surfaces the scan action without opening the app. The scan screen loads via <code>northsouth://scan</code> deep link, sets brightness to 1.0 on load, and reverts after 30 seconds. The customer's first name is shown on screen for staff recognition.</p>
+        </div>
+      </div>
+
+      <div class="card mt-lg">
+        <h3 style="font-size:14px; font-weight:700; letter-spacing:0.07em; text-transform:uppercase; color:var(--text-muted); margin-bottom:18px;">Bonus Points Structure</h3>
+        <table class="bonus-table">
+          <thead>
+            <tr>
+              <th>Trigger</th>
+              <th style="text-align:right;">Points</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Mobile order (any item)</td>
+              <td>+5</td>
+            </tr>
+            <tr>
+              <td>First purchase of the day</td>
+              <td>+5</td>
+            </tr>
+            <tr>
+              <td>First time trying a new category</td>
+              <td>+15</td>
+            </tr>
+            <tr>
+              <td>Birthday month (all purchases)</td>
+              <td>2&times; base</td>
+            </tr>
+            <tr>
+              <td>Personalised challenge completion</td>
+              <td>Varies (see challenge spec)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card mt-md">
+        <h3 style="font-size:15px; font-weight:700; color:var(--brown); margin-bottom:10px;">Personalised challenges</h3>
+        <p style="font-size:14px; line-height:1.65; color:var(--text-muted);">Each challenge is stored per user with a type, a target, an expiry date, and a reward point value. Challenges are generated from real order history &mdash; not from a generic template library. A member who orders espresso drinks daily will not be challenged to try espresso. The system surfaces categories adjacent to existing behaviour. Dayo's challenge: &ldquo;Try a cold brew this week &mdash; 50 bonus points.&rdquo; Mia's challenge: same structure, different category, first name shown in push copy.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: MAKER ENGINEERING -->
+  <section id="engineering">
+    <div class="container">
+      <div class="section-header">
+        <div class="role-badge badge-maker">
+          <div class="role-badge-icon">&#9881;</div>
+          <div class="role-badge-name">Maker</div>
+        </div>
+        <div class="section-header-text">
+          <div class="agent-name">Mats Lindgren &mdash; Engineering</div>
+          <h2>Engineering Specifications</h2>
+          <p>Precise implementation requirements from the designer brief.</p>
+        </div>
+      </div>
+
+      <p class="section-lead">Ten specs, each with an exact behaviour. These are not guidelines. If the spec says never, it means never.</p>
+
+      <div class="specs-list">
+        <div class="spec-item">
+          <div class="spec-id">ENG-01</div>
+          <div class="spec-content">
+            <h4>points_balance: never display zero post-redemption</h4>
+            <p>After any redemption event, the UI must render the carry-forward balance immediately. The field <code>points_balance</code> is never set to zero in the display layer following a redemption transaction. If the computed carry-forward value is 0 for a genuine edge case, show the next earned value in progress rather than a zero-state screen.</p>
+          </div>
+        </div>
+        <div class="spec-item">
+          <div class="spec-id">ENG-02</div>
+          <div class="spec-content">
+            <h4>Scan screen: 1-tap from lock screen via deep link</h4>
+            <p>The lock screen widget triggers <code>northsouth://scan</code>. This must resolve to the scan screen in a single tap with no intermediate navigation. The deep link handler must be registered for both cold-start and warm-start app states.</p>
+          </div>
+        </div>
+        <div class="spec-item">
+          <div class="spec-id">ENG-03</div>
+          <div class="spec-content">
+            <h4>Screen brightness: 1.0 on Scan load, revert after 30s</h4>
+            <p>On <code>ScanScreen.onMount</code>, set device brightness to 1.0 using the platform brightness API. Store the pre-mount brightness value. On a 30-second timer (or on screen exit, whichever comes first), restore the stored value. Do not leave brightness elevated if the user navigates away early.</p>
+          </div>
+        </div>
+        <div class="spec-item">
+          <div class="spec-id">ENG-04</div>
+          <div class="spec-content">
+            <h4>Streak increment: Monday 00:01 UTC, check prior 7 days</h4>
+            <p>A scheduled job runs at Monday 00:01 UTC. It queries each member for a qualifying purchase with a timestamp in the window <code>[previous Monday 00:01 UTC, now)</code>. If found: increment streak counter. If not found: check <code>streak_freeze_token</code> before reset. If token present and streak &ge; 6: consume token, do not reset. If no token: reset to 0.</p>
+          </div>
+        </div>
+        <div class="spec-item">
+          <div class="spec-id">ENG-05</div>
+          <div class="spec-content">
+            <h4>STREAK_AT_RISK notification: Wednesday, once only, opt-in required</h4>
+            <p>Notification fires at a configurable Wednesday time if: (a) no qualifying purchase in current week window, and (b) push notifications enabled for member. The notification is sent exactly once per week. A <code>streak_risk_notified_week</code> flag prevents duplicate sends. Do not send if member has already purchased this week.</p>
+          </div>
+        </div>
+        <div class="spec-item">
+          <div class="spec-id">ENG-06</div>
+          <div class="spec-content">
+            <h4>Welcome bonus: 30pts, type=welcome_bonus, written at account creation</h4>
+            <p>On account creation, write a transaction record with <code>type=welcome_bonus</code>, <code>points=30</code>, and <code>timestamp=account_created_at</code>. This transaction is idempotent &mdash; check for existing <code>welcome_bonus</code> record before writing to prevent duplicate grants on retry. The 30 points must be visible on first app open.</p>
+          </div>
+        </div>
+        <div class="spec-item">
+          <div class="spec-id">ENG-07</div>
+          <div class="spec-content">
+            <h4>Progress ring: min rendered fill 8%, no animate-from-zero</h4>
+            <p>The progress ring component renders at the computed value on mount. There is no animate-from-zero transition. The minimum rendered fill is 8% regardless of actual point percentage &mdash; this prevents the ring from appearing empty. Apply the 8% floor in the render path, not the data layer, so the underlying percentage remains accurate.</p>
+          </div>
+        </div>
+        <div class="spec-item">
+          <div class="spec-id">ENG-08</div>
+          <div class="spec-content">
+            <h4>Staff recognition: customer first name on scan screen</h4>
+            <p>The scan screen displays the customer's first name (from <code>profile.first_name</code>) below or adjacent to the QR code. This is visible to the barista across the counter. Truncate at 18 characters with no ellipsis &mdash; use the stored short name if available, else the first token of the full name.</p>
+          </div>
+        </div>
+        <div class="spec-item">
+          <div class="spec-id">ENG-09</div>
+          <div class="spec-content">
+            <h4>Post-redemption state: show next tier goal immediately</h4>
+            <p>The redemption confirmation screen must display: (a) the reward just redeemed, (b) the current carry-forward balance, and (c) the next tier name and points required. All three must be present before the confirmation animation completes. No separate &ldquo;next steps&rdquo; screen or user action required.</p>
+          </div>
+        </div>
+        <div class="spec-item">
+          <div class="spec-id">ENG-10</div>
+          <div class="spec-content">
+            <h4>Personalised challenge: stored per user, expiry enforced server-side</h4>
+            <p>Each challenge record stores: <code>user_id</code>, <code>type</code>, <code>target</code>, <code>expiry_at</code>, <code>reward_points</code>, <code>completed_at</code> (nullable). Expiry is enforced on the server at completion-check time, not only at display time. A challenge cannot be completed after <code>expiry_at</code> regardless of client-side state. Expired challenges must not show a completion CTA.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="mats-note">
+        <h3>Maker's note</h3>
+        <p>ENG-04 and ENG-05 interact at the same weekly boundary. Run the streak job before the notification job on Monday, and ensure the Wednesday notification query reads the updated streak state from that Monday run. ENG-07's 8% floor is a display concern only &mdash; do not persist it. ENG-03 requires testing against iOS <code>UIScreen.main.brightness</code> and Android <code>WindowManager.LayoutParams.screenBrightness</code> separately; they do not behave identically on all device firmware versions.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: MARKETER CAMPAIGN -->
+  <section id="campaign">
+    <div class="container">
+      <div class="section-header">
+        <div class="role-badge badge-marketer">
+          <div class="role-badge-icon">&#128233;</div>
+          <div class="role-badge-name">Marketer</div>
+        </div>
+        <div class="section-header-text">
+          <div class="agent-name">Zara &mdash; Campaign Strategist</div>
+          <h2>Reengagement Campaign</h2>
+          <p>3-email sequence, 5 push notifications, and full in-app copy.</p>
+        </div>
+      </div>
+
+      <p class="section-lead">Every piece of copy reflects a single positioning: the account is still active, the points are still there, and one action closes most of the distance to the first reward. Mia's framing: &ldquo;your reward is waiting before your walk to the platform.&rdquo;</p>
+
+      <!-- EMAIL 1 -->
+      <div class="email-mock">
+        <div class="email-mock-header">
+          <div class="email-seq-badge">Email 1 of 3</div>
+          <div class="email-meta">
+            <div class="email-meta-row">
+              <span class="email-meta-label">Subject</span>
+              <span class="email-meta-value">Your 30 points are still here</span>
+            </div>
+            <div class="email-meta-row">
+              <span class="email-meta-label">Trigger</span>
+              <span class="email-meta-value">No purchase in 14 days post-sign-up</span>
+            </div>
+          </div>
+        </div>
+        <div class="email-mock-body">
+          <p>You signed up. Then life moved on.</p>
+          <p>Your 30 points are still in your account. We didn't reset them. You're <strong>70 points away from a free add-on</strong> &mdash; an extra shot, a syrup, or oat milk on your next order. One visit gets you most of the way there.</p>
+          <p>We didn't close your account. We didn't move the target. The 100-point mark is still where it was when you signed up.</p>
+          <div><a class="email-cta" href="#">Open the app &rarr;</a></div>
+        </div>
+      </div>
+
+      <!-- EMAIL 2 -->
+      <div class="email-mock">
+        <div class="email-mock-header">
+          <div class="email-seq-badge">Email 2 of 3</div>
+          <div class="email-meta">
+            <div class="email-meta-row">
+              <span class="email-meta-label">Subject</span>
+              <span class="email-meta-value">Visit twice this week. Here's why it matters.</span>
+            </div>
+            <div class="email-meta-row">
+              <span class="email-meta-label">Trigger</span>
+              <span class="email-meta-value">No purchase 7 days after Email 1 opened</span>
+            </div>
+          </div>
+        </div>
+        <div class="email-mock-body">
+          <p>Points stack faster when visits are consistent.</p>
+          <p>Come in twice before Sunday. Your <strong>weekly visit count is running right now</strong>. Two visits this week, points from both, and you'll have closed most of the gap to your first reward.</p>
+          <p>The streak mechanic is live. Every week you visit, the counter moves. Miss a week and it resets. This week's window is still open.</p>
+          <div><a class="email-cta" href="#">Check your balance &rarr;</a></div>
+        </div>
+      </div>
+
+      <!-- EMAIL 3 -->
+      <div class="email-mock">
+        <div class="email-mock-header">
+          <div class="email-seq-badge">Email 3 of 3</div>
+          <div class="email-meta">
+            <div class="email-meta-row">
+              <span class="email-meta-label">Subject</span>
+              <span class="email-meta-value">This closes out for you on Sunday</span>
+            </div>
+            <div class="email-meta-row">
+              <span class="email-meta-label">Trigger</span>
+              <span class="email-meta-value">Thursday before weekly window close, no purchase this week</span>
+            </div>
+          </div>
+        </div>
+        <div class="email-mock-body">
+          <p>Your account still has 30 points.</p>
+          <p><strong>Sunday is the end of this weekly window.</strong> One visit. One scan. Your reward is 70 points away. After Sunday, the weekly count resets and the window reopens &mdash; but the points you didn't earn this week don't carry over.</p>
+          <p>The scan takes one tap from your lock screen. The queue moves fast.</p>
+          <div><a class="email-cta" href="#">Scan at your next visit &rarr;</a></div>
+        </div>
+      </div>
+
+      <!-- PUSH NOTIFICATIONS -->
+      <h3 style="font-size:16px; font-weight:700; color:var(--brown); margin-top:48px; margin-bottom:4px;">Push Notifications</h3>
+      <p style="font-size:14px; color:var(--text-muted); margin-bottom:0;">Five templates covering the full member journey.</p>
+
+      <div class="push-list">
+        <div class="push-card">
+          <div class="push-app-icon">&#9749;</div>
+          <div class="push-content">
+            <div class="push-app-name">NorthSouth Coffee &middot; Welcome</div>
+            <div class="push-title">You're already at 30 points.</div>
+            <div class="push-body">Your first reward is 70 points away. One visit and you're close.</div>
+          </div>
+          <div class="push-time">now</div>
+        </div>
+
+        <div class="push-card">
+          <div class="push-app-icon">&#9749;</div>
+          <div class="push-content">
+            <div class="push-app-name">NorthSouth Coffee &middot; Post-redemption</div>
+            <div class="push-title">Reward used. Next one in progress.</div>
+            <div class="push-body">You're already 40 points into your next reward. It started the moment you redeemed.</div>
+          </div>
+          <div class="push-time">2m ago</div>
+        </div>
+
+        <div class="push-card">
+          <div class="push-app-icon">&#9749;</div>
+          <div class="push-content">
+            <div class="push-app-name">NorthSouth Coffee &middot; Streak at risk</div>
+            <div class="push-title">4 weeks in a row. Today's Wednesday.</div>
+            <div class="push-body">You have today and tomorrow before this week's count resets. One visit keeps it going.</div>
+          </div>
+          <div class="push-time">9:14 AM</div>
+        </div>
+
+        <div class="push-card">
+          <div class="push-app-icon">&#9749;</div>
+          <div class="push-content">
+            <div class="push-app-name">NorthSouth Coffee &middot; Challenge</div>
+            <div class="push-title">Mia, a challenge based on your orders.</div>
+            <div class="push-body">Try a cold brew this week &mdash; 50 bonus points. Based on what you actually order.</div>
+          </div>
+          <div class="push-time">Mon 8:22</div>
+        </div>
+
+        <div class="push-card">
+          <div class="push-app-icon">&#9749;</div>
+          <div class="push-content">
+            <div class="push-app-name">NorthSouth Coffee &middot; Milestone</div>
+            <div class="push-title">You just reached Long Pull.</div>
+            <div class="push-body">Priority ordering is now on for your account. Your next order goes to the front of the mobile queue.</div>
+          </div>
+          <div class="push-time">Tue 7:55</div>
+        </div>
+      </div>
+
+      <!-- IN-APP COPY -->
+      <div class="inapp-section">
+        <div class="inapp-label">In-App Copy</div>
+        <div class="inapp-grid">
+          <div class="inapp-card">
+            <div class="inapp-card-tag">Home &mdash; near goal</div>
+            <div class="inapp-card-headline">60 points to a free add-on.</div>
+            <div class="inapp-card-sub">You're close. One visit from the next reward.</div>
+          </div>
+          <div class="inapp-card">
+            <div class="inapp-card-tag">Home &mdash; early stage</div>
+            <div class="inapp-card-headline">310 points.</div>
+            <div class="inapp-card-sub">Every visit moves this. Streak bonus applies if you come in again this week.</div>
+          </div>
+          <div class="inapp-card">
+            <div class="inapp-card-tag">Post-redemption &mdash; headline</div>
+            <div class="inapp-card-headline">Reward redeemed.</div>
+            <div class="inapp-card-sub">You're already on the next one. Progress didn't reset.</div>
+          </div>
+          <div class="inapp-card">
+            <div class="inapp-card-tag">Post-redemption &mdash; subline</div>
+            <div class="inapp-card-headline">40 points counted.</div>
+            <div class="inapp-card-sub">Already toward your next reward. The carry-forward started the moment you redeemed.</div>
+          </div>
+          <div class="inapp-card" style="grid-column: 1 / -1;">
+            <div class="inapp-card-tag">Streak at risk &mdash; in-app banner</div>
+            <div class="inapp-card-headline">Your weekly count resets Thursday.</div>
+            <div class="inapp-card-sub">Scan today or tomorrow to keep it going. The reset happens at midnight Thursday UTC. One qualifying purchase is all it takes.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUCCESS METRICS -->
+      <h3 style="font-size:16px; font-weight:700; color:var(--brown); margin-top:48px; margin-bottom:4px;">Success Metrics</h3>
+      <p style="font-size:14px; color:var(--text-muted); margin-bottom:0;">Four targets with defined measurement windows. These are not aspirational. They are the acceptance criteria for this programme.</p>
+
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <div class="metric-num">22%</div>
+          <div class="metric-label">90-day reactivation rate</div>
+          <div class="metric-desc">Of churned members who receive the reengagement sequence, 22% make a qualifying purchase within 90 days.</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-num">+30%</div>
+          <div class="metric-label">Weekly active users in 60 days</div>
+          <div class="metric-desc">Weekly active user rate increases by 30% within the first 60 days post-launch against the pre-launch baseline.</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-num">45%</div>
+          <div class="metric-label">Week-2 retention rate</div>
+          <div class="metric-desc">45% of members who visit in week 1 make a second qualifying visit in week 2. This is the single most predictive indicator of long-term retention.</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-num">35%</div>
+          <div class="metric-label">Challenge completion rate</div>
+          <div class="metric-desc">35% of personalised challenges are completed within the 7-day challenge window. Measured against issued challenges, not all active members.</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <strong>Five Innovators Workflow</strong> &nbsp;&middot;&nbsp; NorthSouth Coffee Loyalty 2.0 &nbsp;&middot;&nbsp; Generated June 2026
+  </footer>
+
+</body>
+</html>
